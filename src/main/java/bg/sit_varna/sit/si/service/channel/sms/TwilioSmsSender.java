@@ -43,38 +43,38 @@ public class TwilioSmsSender {
     public void send(String recipient, String message, Locale locale) {
         LOG.infof("Sending SMS via Twilio to: %s", recipient);
 
-        try (Client client = ClientBuilder.newClient()) {
-            String url = String.format(TWILIO_API_URL_TEMPLATE, twilioConfig.accountSid());
-            String authorization = buildAuthorizationHeader();
-
-            Form form = new Form();
-            form.param("From", twilioConfig.phoneNumber());
-            form.param("To", recipient);
-            form.param("Body", message);
-
-            Response response = client.target(url)
-                    .request(MediaType.APPLICATION_JSON)
-                    .header("Authorization", authorization)
-                    .post(Entity.form(form));
-
-            handleResponse(response, recipient, locale);
-
-        } catch (SmsSendException e) {
-            throw e;
-        } catch (Exception e) {
-            LOG.errorf(e, "Unexpected error sending SMS via Twilio to: %s", recipient);
-            throw new SmsSendException(
-                    NotificationErrorCode.SMS_PROVIDER_ERROR,
-                    messageService.getTitle(NotificationErrorCode.SMS_PROVIDER_ERROR, locale),
-                    messageService.getMessage(NotificationErrorCode.SMS_PROVIDER_ERROR,
-                            locale,
-                            "Twilio",
-                            e.getMessage()),
-                    recipient,
-                    "Twilio",
-                    e
-            );
-        }
+//        try (Client client = ClientBuilder.newClient()) {
+//            String url = String.format(TWILIO_API_URL_TEMPLATE, twilioConfig.accountSid());
+//            String authorization = buildAuthorizationHeader();
+//
+//            Form form = new Form();
+//            form.param("From", twilioConfig.phoneNumber());
+//            form.param("To", recipient);
+//            form.param("Body", message);
+//
+//            Response response = client.target(url)
+//                    .request(MediaType.APPLICATION_JSON)
+//                    .header("Authorization", authorization)
+//                    .post(Entity.form(form));
+//
+//            handleResponse(response, recipient, locale);
+//
+//        } catch (SmsSendException e) {
+//            throw e;
+//        } catch (Exception e) {
+//            LOG.errorf(e, "Unexpected error sending SMS via Twilio to: %s", recipient);
+//            throw new SmsSendException(
+//                    NotificationErrorCode.SMS_PROVIDER_ERROR,
+//                    messageService.getTitle(NotificationErrorCode.SMS_PROVIDER_ERROR, locale),
+//                    messageService.getMessage(NotificationErrorCode.SMS_PROVIDER_ERROR,
+//                            locale,
+//                            "Twilio",
+//                            e.getMessage()),
+//                    recipient,
+//                    "Twilio",
+//                    e
+//            );
+//        }
     }
 
     private String buildAuthorizationHeader() {

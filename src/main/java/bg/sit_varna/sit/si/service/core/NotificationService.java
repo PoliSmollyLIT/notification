@@ -54,20 +54,20 @@ public class NotificationService {
 
     @PostConstruct
     void initializeStrategyMap() {
-        strategyMap = strategies.stream()
-                .collect(Collectors.toMap(
-                        ChannelStrategy::getChannel,
-                        strategy -> strategy,
-                        (existing, replacement) -> {
-                            LOG.warnf("Duplicate strategy found for channel %s. Using first one.",
-                                    existing.getChannel());
-                            return existing;
-                        }
-                ));
-
-        LOG.infof("Initialized NotificationService with %d channel strategies: %s",
-                strategyMap.size(),
-                strategyMap.keySet());
+//        strategyMap = strategies.stream()
+//                .collect(Collectors.toMap(
+//                        ChannelStrategy::getChannel,
+//                        strategy -> strategy,
+//                        (existing, replacement) -> {
+//                            LOG.warnf("Duplicate strategy found for channel %s. Using first one.",
+//                                    existing.getChannel());
+//                            return existing;
+//                        }
+//                ));
+//
+//        LOG.infof("Initialized NotificationService with %d channel strategies: %s",
+//                strategyMap.size(),
+//                strategyMap.keySet());
     }
 
     /**

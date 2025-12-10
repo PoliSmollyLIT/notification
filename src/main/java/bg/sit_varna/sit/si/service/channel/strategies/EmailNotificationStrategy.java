@@ -29,47 +29,47 @@ public final class EmailNotificationStrategy implements ChannelStrategy {
     @Override
     public void send(Notification request) {
         LOG.infof("Sending email via SendGrid to: %s", request.getRecipient());
-        Locale locale = Locale.forLanguageTag(request.getLocale());
-
-        if (!sendGridEmailSender.isConfigured()) {
-            throw new EmailSendException(
-                    NotificationErrorCode.EMAIL_CONFIGURATION_ERROR,
-                    messageService.getTitle(NotificationErrorCode.EMAIL_CONFIGURATION_ERROR, locale),
-                    "SendGrid is not configured. Please set sendgrid.api-key and sendgrid.from-email in application.properties",
-                    request.getRecipient()
-            );
-        }
-
-        try {
-            String recipient = request.getRecipient();
-            String subject = extractSubject(request);
-            String content = request.getProcessedContent();
-
-            List<String> ccList = extractEmailList(request, "cc");
-            List<String> bccList = extractEmailList(request, "bcc");
-
-            if (ccList == null && bccList == null) {
-                sendGridEmailSender.send(recipient, subject, content, locale);
-            }
-
-            sendGridEmailSender.send(recipient, subject, content, ccList, bccList, locale);
-
-            LOG.infof("Email sent successfully via SendGrid to: %s", recipient);
-
-        } catch (EmailSendException e) {
-            throw e;
-        } catch (Exception e) {
-            LOG.errorf(e, "Failed to send email to: %s", request.getRecipient());
-            throw new EmailSendException(
-                    NotificationErrorCode.EMAIL_SEND_FAILED,
-                    messageService.getTitle(NotificationErrorCode.EMAIL_SEND_FAILED, locale),
-                    messageService.getMessage(NotificationErrorCode.EMAIL_SEND_FAILED, locale,
-                            request.getRecipient(),
-                            e.getMessage()),
-                    request.getRecipient(),
-                    e
-            );
-        }
+//        Locale locale = Locale.forLanguageTag(request.getLocale());
+//
+//        if (!sendGridEmailSender.isConfigured()) {
+//            throw new EmailSendException(
+//                    NotificationErrorCode.EMAIL_CONFIGURATION_ERROR,
+//                    messageService.getTitle(NotificationErrorCode.EMAIL_CONFIGURATION_ERROR, locale),
+//                    "SendGrid is not configured. Please set sendgrid.api-key and sendgrid.from-email in application.properties",
+//                    request.getRecipient()
+//            );
+//        }
+//
+//        try {
+//            String recipient = request.getRecipient();
+//            String subject = extractSubject(request);
+//            String content = request.getProcessedContent();
+//
+//            List<String> ccList = extractEmailList(request, "cc");
+//            List<String> bccList = extractEmailList(request, "bcc");
+//
+//            if (ccList == null && bccList == null) {
+//                sendGridEmailSender.send(recipient, subject, content, locale);
+//            }
+//
+//            sendGridEmailSender.send(recipient, subject, content, ccList, bccList, locale);
+//
+//            LOG.infof("Email sent successfully via SendGrid to: %s", recipient);
+//
+//        } catch (EmailSendException e) {
+//            throw e;
+//        } catch (Exception e) {
+//            LOG.errorf(e, "Failed to send email to: %s", request.getRecipient());
+//            throw new EmailSendException(
+//                    NotificationErrorCode.EMAIL_SEND_FAILED,
+//                    messageService.getTitle(NotificationErrorCode.EMAIL_SEND_FAILED, locale),
+//                    messageService.getMessage(NotificationErrorCode.EMAIL_SEND_FAILED, locale,
+//                            request.getRecipient(),
+//                            e.getMessage()),
+//                    request.getRecipient(),
+//                    e
+//            );
+//        }
     }
 
     private String extractSubject(Notification request) {

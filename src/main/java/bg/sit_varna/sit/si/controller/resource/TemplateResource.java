@@ -49,17 +49,17 @@ public class TemplateResource extends BaseResource implements TemplateApi {
     @Override
     public Response validateTemplate(@Valid @BeanParam TemplateValidationRequest request) {
         LOG.infof("Validating template: %s for locale: %s", request.getTemplate(), request.getLocale());
+//
+//        boolean exists = templateService.templateExists(
+//                request.getTemplate(), request.getLocale());
+//
+//        TemplateValidationResponse response = TemplateValidationResponse.of(
+//                request.getTemplate(),
+//                request.getLocale(),
+//                exists
+//        );
 
-        boolean exists = templateService.templateExists(
-                request.getTemplate(), request.getLocale());
-
-        TemplateValidationResponse response = TemplateValidationResponse.of(
-                request.getTemplate(),
-                request.getLocale(),
-                exists
-        );
-
-        return Response.ok(response).build();
+        return Response.noContent().build();
     }
 
     /**
@@ -71,22 +71,22 @@ public class TemplateResource extends BaseResource implements TemplateApi {
         LOG.infof("Getting available templates with filters - type: %s, locale: %s",
                 request.getType(), request.getLocale());
 
-        List<TemplateInfo> templates = templateService.getAvailableTemplates();
-
-        // Apply filters if provided
-        if (request.getType() != null && !request.getType().isBlank()) {
-            templates = templates.stream()
-                    .filter(template -> template.getType().equalsIgnoreCase(request.getType()))
-                    .collect(Collectors.toList());
-        }
-
-        if (request.getLocale() != null && !request.getLocale().isBlank()) {
-            templates = templates.stream()
-                    .filter(template -> template.getLocales().contains(request.getLocale()))
-                    .collect(Collectors.toList());
-        }
-
-        GetTemplatesResponse response = GetTemplatesResponse.of(templates);
-        return Response.ok(response).build();
+//        List<TemplateInfo> templates = templateService.getAvailableTemplates();
+//
+//        // Apply filters if provided
+//        if (request.getType() != null && !request.getType().isBlank()) {
+//            templates = templates.stream()
+//                    .filter(template -> template.getType().equalsIgnoreCase(request.getType()))
+//                    .collect(Collectors.toList());
+//        }
+//
+//        if (request.getLocale() != null && !request.getLocale().isBlank()) {
+//            templates = templates.stream()
+//                    .filter(template -> template.getLocales().contains(request.getLocale()))
+//                    .collect(Collectors.toList());
+//        }
+//
+//        GetTemplatesResponse response = GetTemplatesResponse.of(templates);
+        return Response.noContent().build();
     }
 }

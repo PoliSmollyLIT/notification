@@ -43,31 +43,31 @@ public class ViberApiSender {
      */
     public void send(String recipient, String message, Map<String, Object> options) {
         LOG.infof("Sending Viber message to: %s", recipient);
-
-        try (Client client = ClientBuilder.newClient()) {
-            Map<String, Object> requestBody = buildRequestBody(recipient, message, options);
-
-            Response response = client.target(VIBER_API_URL)
-                    .request(MediaType.APPLICATION_JSON)
-                    .header("X-Viber-Auth-Token", viberConfig.authToken())
-                    .post(Entity.json(requestBody));
-
-            handleResponse(response, recipient);
-
-        } catch (ViberSendException e) {
-            throw e;
-        } catch (Exception e) {
-            LOG.errorf(e, "Unexpected error sending Viber message to: %s", recipient);
-            throw new ViberSendException(
-                    NotificationErrorCode.VIBER_SEND_FAILED,
-                    messageService.getTitle(NotificationErrorCode.VIBER_SEND_FAILED),
-                    messageService.getMessage(NotificationErrorCode.VIBER_SEND_FAILED,
-                            recipient,
-                            e.getMessage()),
-                    recipient,
-                    e
-            );
-        }
+//
+//        try (Client client = ClientBuilder.newClient()) {
+//            Map<String, Object> requestBody = buildRequestBody(recipient, message, options);
+//
+//            Response response = client.target(VIBER_API_URL)
+//                    .request(MediaType.APPLICATION_JSON)
+//                    .header("X-Viber-Auth-Token", viberConfig.authToken())
+//                    .post(Entity.json(requestBody));
+//
+//            handleResponse(response, recipient);
+//
+//        } catch (ViberSendException e) {
+//            throw e;
+//        } catch (Exception e) {
+//            LOG.errorf(e, "Unexpected error sending Viber message to: %s", recipient);
+//            throw new ViberSendException(
+//                    NotificationErrorCode.VIBER_SEND_FAILED,
+//                    messageService.getTitle(NotificationErrorCode.VIBER_SEND_FAILED),
+//                    messageService.getMessage(NotificationErrorCode.VIBER_SEND_FAILED,
+//                            recipient,
+//                            e.getMessage()),
+//                    recipient,
+//                    e
+//            );
+//        }
     }
 
     private Map<String, Object> buildRequestBody(String recipient, String message, Map<String, Object> options) {

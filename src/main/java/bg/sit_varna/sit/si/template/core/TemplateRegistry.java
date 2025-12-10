@@ -39,13 +39,13 @@ public class TemplateRegistry {
     }
 
     private void processTemplateFile(String filePath, Map<String, TemplateInfo> templates) {
-        String baseName = parser.extractBaseName(filePath);
-        String locale = parser.extractLocale(filePath);
-        String type = parser.extractType(filePath);
-
-        if (baseName != null && locale != null) {
-            templates.computeIfAbsent(baseName, k -> new TemplateInfo(baseName, type))
-                    .addLocale(locale);
-        }
+//        String baseName = parser.extractBaseName(filePath);
+//        String locale = parser.extractLocale(filePath);
+//        String type = parser.extractType(filePath);
+//
+//        if (baseName != null && locale != null) {
+//            templates.computeIfAbsent(baseName, k -> new TemplateInfo(baseName, type))
+//                    .addLocale(locale);
+//        }
     }
 }

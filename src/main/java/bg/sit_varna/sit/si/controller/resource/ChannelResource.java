@@ -40,18 +40,18 @@ public class ChannelResource extends BaseResource implements ChannelApi {
     public Response getAvailableChannels() {
         LOG.debug("Getting available notification channels");
 
-        List<GetChannelsResponse.ChannelInfo> channelInfos = new ArrayList<>();
-
-        for (NotificationChannel channel : NotificationChannel.values()) {
-            channelInfos.add(new GetChannelsResponse.ChannelInfo(
-                    channel.name(),
-                    getChannelDescription(channel),
-                    true
-            ));
-        }
-
-        GetChannelsResponse response = GetChannelsResponse.of(channelInfos);
-        return Response.ok(response).build();
+//        List<GetChannelsResponse.ChannelInfo> channelInfos = new ArrayList<>();
+//
+//        for (NotificationChannel channel : NotificationChannel.values()) {
+//            channelInfos.add(new GetChannelsResponse.ChannelInfo(
+//                    channel.name(),
+//                    getChannelDescription(channel),
+//                    true
+//            ));
+//        }
+//
+//        GetChannelsResponse response = GetChannelsResponse.of(channelInfos);
+        return Response.noContent().build();
     }
 
     private String getChannelDescription(NotificationChannel channel) {

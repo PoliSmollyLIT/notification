@@ -59,70 +59,70 @@ public class SendGridEmailSender {
     public void send(String to, String subject, String content, List<String> ccList, List<String> bccList, Locale locale) {
         LOG.infof("Sending email via SendGrid to: %s", to);
 
-        try {
-            // Create SendGrid client
-            SendGrid sendGrid = new SendGrid(sendGridConfig.apiKey());
-
-            // Build the email
-            Email from = new Email(sendGridConfig.fromEmail(), sendGridConfig.fromName());
-            Email recipient = new Email(to);
-            Content emailContent = new Content("text/html", content);
-            Mail mail = new Mail(from, subject, recipient, emailContent);
-
-            // Add CC recipients
-            if (ccList != null && !ccList.isEmpty()) {
-                for (String cc : ccList) {
-                    mail.personalization.getFirst().addCc(new Email(cc));
-                }
-                LOG.debugf("Added %d CC recipient(s)", ccList.size());
-            }
-
-            // Add BCC recipients
-            if (bccList != null && !bccList.isEmpty()) {
-                for (String bcc : bccList) {
-                    mail.personalization.getFirst().addBcc(new Email(bcc));
-                }
-                LOG.debugf("Added %d BCC recipient(s)", bccList.size());
-            }
-
-            // Send the email
-            Request request = new Request();
-            request.setMethod(Method.POST);
-            request.setEndpoint("mail/send");
-            request.setBody(mail.build());
-
-            Response response = sendGrid.api(request);
-
-            // Check response status
-            handleResponse(response, to, locale);
-
-            LOG.infof("Email sent successfully via SendGrid to: %s", to);
-
-        } catch (EmailSendException e) {
-            throw e; // Re-throw our custom exception
-        } catch (IOException e) {
-            LOG.errorf(e, "IO error sending email via SendGrid to: %s", to);
-            throw new EmailSendException(
-                    NotificationErrorCode.EMAIL_SEND_FAILED,
-                    messageService.getTitle(NotificationErrorCode.EMAIL_SEND_FAILED, locale),
-                    messageService.getMessage(NotificationErrorCode.EMAIL_SEND_FAILED, locale,
-                            to,
-                            "Network error: " + e.getMessage()),
-                    to,
-                    e
-            );
-        } catch (Exception e) {
-            LOG.errorf(e, "Unexpected error sending email via SendGrid to: %s", to);
-            throw new EmailSendException(
-                    NotificationErrorCode.EMAIL_SEND_FAILED,
-                    messageService.getTitle(NotificationErrorCode.EMAIL_SEND_FAILED, locale),
-                    messageService.getMessage(NotificationErrorCode.EMAIL_SEND_FAILED, locale,
-                            to,
-                            e.getMessage()),
-                    to,
-                    e
-            );
-        }
+//        try {
+//            // Create SendGrid client
+//            SendGrid sendGrid = new SendGrid(sendGridConfig.apiKey());
+//
+//            // Build the email
+//            Email from = new Email(sendGridConfig.fromEmail(), sendGridConfig.fromName());
+//            Email recipient = new Email(to);
+//            Content emailContent = new Content("text/html", content);
+//            Mail mail = new Mail(from, subject, recipient, emailContent);
+//
+//            // Add CC recipients
+//            if (ccList != null && !ccList.isEmpty()) {
+//                for (String cc : ccList) {
+//                    mail.personalization.getFirst().addCc(new Email(cc));
+//                }
+//                LOG.debugf("Added %d CC recipient(s)", ccList.size());
+//            }
+//
+//            // Add BCC recipients
+//            if (bccList != null && !bccList.isEmpty()) {
+//                for (String bcc : bccList) {
+//                    mail.personalization.getFirst().addBcc(new Email(bcc));
+//                }
+//                LOG.debugf("Added %d BCC recipient(s)", bccList.size());
+//            }
+//
+//            // Send the email
+//            Request request = new Request();
+//            request.setMethod(Method.POST);
+//            request.setEndpoint("mail/send");
+//            request.setBody(mail.build());
+//
+//            Response response = sendGrid.api(request);
+//
+//            // Check response status
+//            handleResponse(response, to, locale);
+//
+//            LOG.infof("Email sent successfully via SendGrid to: %s", to);
+//
+//        } catch (EmailSendException e) {
+//            throw e; // Re-throw our custom exception
+//        } catch (IOException e) {
+//            LOG.errorf(e, "IO error sending email via SendGrid to: %s", to);
+//            throw new EmailSendException(
+//                    NotificationErrorCode.EMAIL_SEND_FAILED,
+//                    messageService.getTitle(NotificationErrorCode.EMAIL_SEND_FAILED, locale),
+//                    messageService.getMessage(NotificationErrorCode.EMAIL_SEND_FAILED, locale,
+//                            to,
+//                            "Network error: " + e.getMessage()),
+//                    to,
+//                    e
+//            );
+//        } catch (Exception e) {
+//            LOG.errorf(e, "Unexpected error sending email via SendGrid to: %s", to);
+//            throw new EmailSendException(
+//                    NotificationErrorCode.EMAIL_SEND_FAILED,
+//                    messageService.getTitle(NotificationErrorCode.EMAIL_SEND_FAILED, locale),
+//                    messageService.getMessage(NotificationErrorCode.EMAIL_SEND_FAILED, locale,
+//                            to,
+//                            e.getMessage()),
+//                    to,
+//                    e
+//            );
+//        }
     }
 
     private void handleResponse(Response response, String recipient, Locale locale) {

@@ -52,18 +52,19 @@ public class NotificationResource extends BaseResource implements NotificationAp
     public Response sendNotification(@Valid SendNotificationRequest request) {
         Locale resolvedLocale = resolveLocale();
         LOG.debugf("Resolved locale from Accept-Language header: %s", resolvedLocale.toLanguageTag());
-        Notification notification = notificationMapper.toNotification(request, resolvedLocale);
+        LOG.debugf("dsfwsfasdfasfas");
+//        Notification notification = notificationMapper.toNotification(request, resolvedLocale);
+//
+//        notificationService.sendNotification(notification);
+//
+//        SendNotificationResponse response = SendNotificationResponse.of(
+//                UUID.randomUUID().toString(),
+//                NotificationStatus.SENT,
+//                "Notification sent successfully",
+//                request.recipient(),
+//                request.channel().toString()
+//        );
 
-        notificationService.sendNotification(notification);
-
-        SendNotificationResponse response = SendNotificationResponse.of(
-                UUID.randomUUID().toString(),
-                NotificationStatus.SENT,
-                "Notification sent successfully",
-                request.recipient(),
-                request.channel().toString()
-        );
-
-        return Response.ok(response).build();
+        return Response.noContent().build();
     }
 }

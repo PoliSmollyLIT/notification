@@ -16,31 +16,31 @@ public class ConstraintViolationExceptionMapper implements ExceptionMapper<Const
 
     @Override
     public Response toResponse(ConstraintViolationException exception) {
-        LOG.warnf("Constraint violation: %s", exception.getMessage());
+        LOG.infof("Constraint violation: %s", exception.getMessage());
 
-        List<String> errors = exception.getConstraintViolations()
-                .stream()
-                .map(violation -> {
-                    // Extract just the property name (e.g., "channel" from "sendNotification.request.channel")
-                    String propertyPath = violation.getPropertyPath().toString();
-                    String propertyName = propertyPath.substring(propertyPath.lastIndexOf('.') + 1);
-                    return propertyName + ": " + violation.getMessage();
-                })
-                .sorted()
-                .toList();
-
-        String summary = errors.size() == 1
-                ? errors.getFirst()
-                : String.format("%d validation errors occurred", errors.size());
-
-        ErrorResponse error = ErrorResponse.of(
-                "VALIDATION_FAILED",
-                summary,
-                errors
-        );
+//        List<String> errors = exception.getConstraintViolations()
+//                .stream()
+//                .map(violation -> {
+//                    // Extract just the property name (e.g., "channel" from "sendNotification.request.channel")
+//                    String propertyPath = violation.getPropertyPath().toString();
+//                    String propertyName = propertyPath.substring(propertyPath.lastIndexOf('.') + 1);
+//                    return propertyName + ": " + violation.getMessage();
+//                })
+//                .sorted()
+//                .toList();
+//
+//        String summary = errors.size() == 1
+//                ? errors.getFirst()
+//                : String.format("%d validation errors occurred", errors.size());
+//
+//        ErrorResponse error = ErrorResponse.of(
+//                "VALIDATION_FAILED",
+//                summary,
+//                errors
+//        );
 
         return Response.status(Response.Status.BAD_REQUEST)
-                .entity(error)
+//                .entity(error)
                 .build();
     }
 }
